@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Feedback</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <main class="main-content">
+    <h1>User Feedback</h1>
+    <div id="feedback-container"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/feedback.json");
+      const feedback = await res.json();
+
+      const container = document.getElementById("feedback-container");
+      container.innerHTML = feedback.map(f => `
+        <div class="card">
+          <p><strong>User ${f.user_id}</strong>: ${f.message}</p>
+          <p><em>Response:</em> ${f.admin_response || "No response yet"}</p>
+          <textarea id="resp-${f.id}" placeholder="Write response..."></textarea>
+          <button onclick="respondFeedback(${f.id}, document.getElementById('resp-${f.id}').value)">Send Response</button>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

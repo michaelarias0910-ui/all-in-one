@@ -1,0 +1,162 @@
+/* ===============================
+   responsive.css - Media Queries
+   =============================== */
+
+@media (max-width: 992px) {
+  header nav ul {
+    display: none;
+  }
+  header .menu-toggle {
+    display: block;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ------------------------------
+   RESPONSIVE DESIGN
+   For Tablets & Mobile
+------------------------------ */
+
+/* 📱 Mobile First (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Header */
+  .main-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-header .nav-links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .main-header .nav-links a {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 350px;
+  }
+
+  .hero-text {
+    left: 5%;
+    top: 60%;
+    transform: translateY(-50%);
+    max-width: 90%;
+    text-align: left;
+  }
+
+  .hero-text h1 {
+    font-size: 26px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .hero-text .btn-primary {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  /* Featured Products */
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .product-card img {
+    height: 160px;
+  }
+
+  /* Promo Banners */
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-item img {
+    height: 150px;
+  }
+
+  /* CTA Section */
+  .cta h2 {
+    font-size: 24px;
+  }
+
+  .cta p {
+    font-size: 14px;
+  }
+
+  /* Footer */
+  .main-footer .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* 💻 Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  /* Header */
+  .main-header .nav-links a {
+    font-size: 15px;
+  }
+
+  /* Hero */
+  .hero {
+    height: 400px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  /* Featured Products */
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  /* Promo Banners */
+  .promo-item img {
+    height: 180px;
+  }
+
+  /* CTA */
+  .cta h2 {
+    font-size: 28px;
+  }
+
+  .cta p {
+    font-size: 16px;
+  }
+}
+
+/* 🖥 Large Screens (Default from style.css)
+   No override needed, but can scale fonts */
+@media (min-width: 1200px) {
+  .hero-text h1 {
+    font-size: 48px;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+  }
+
+  .product-card img {
+    height: 220px;
+  }
+}

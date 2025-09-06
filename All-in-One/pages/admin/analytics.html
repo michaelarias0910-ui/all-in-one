@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Analytics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <main class="main-content">
+    <h1>System Analytics</h1>
+
+    <div class="chart-container">
+      <h2>Sales Trends</h2>
+      <canvas id="salesTrend"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>User Roles</h2>
+      <canvas id="roleChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Order Status</h2>
+      <canvas id="orderStatus"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderChart("salesTrend", "line", {
+        labels: ["Jan", "Feb", "Mar", "Apr"],
+        datasets: [{
+          label: "Total Sales",
+          data: [500, 1200, 900, 2000],
+          borderColor: "#ff3d00",
+          backgroundColor: "rgba(255,61,0,0.2)",
+          fill: true
+        }]
+      });
+
+      renderChart("roleChart", "doughnut", {
+        labels: ["Admin", "Business", "Customer", "Rider", "Investor"],
+        datasets: [{
+          label: "Users",
+          data: [1, 2, 10, 3, 2],
+          backgroundColor: ["#ff3d00", "#4caf50", "#2196f3", "#ffc107", "#9c27b0"]
+        }]
+      });
+
+      renderChart("orderStatus", "bar", {
+        labels: ["Pending", "Completed", "Cancelled"],
+        datasets: [{
+          label: "Orders",
+          data: [5, 12, 2],
+          backgroundColor: ["#ffc107", "#4caf50", "#9e9e9e"]
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Investments</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-investor"></div>
+
+  <main class="main-content">
+    <h1>My Investments</h1>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Business</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Return Status</th>
+        </tr>
+      </thead>
+      <tbody id="investment-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const investments = [
+        { business: "Techie Gadgets", amount: 5000, date: "2025-07-01", status: "Pending" },
+        { business: "Fresh Foods Co.", amount: 10000, date: "2025-06-15", status: "Returned 5%" }
+      ];
+
+      const tbody = document.getElementById("investment-list");
+      tbody.innerHTML = investments.map(i => `
+        <tr>
+          <td>${i.business}</td>
+          <td>₱${i.amount}</td>
+          <td>${i.date}</td>
+          <td>${i.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

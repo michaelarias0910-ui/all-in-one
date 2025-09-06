@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Orders</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-business"></div>
+
+  <main class="main-content">
+    <h1>Orders</h1>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="order-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const resOrders = await fetch("../../data/order.json");
+      const orders = await resOrders.json();
+
+      const resUsers = await fetch("../../data/user.json");
+      const users = await resUsers.json();
+
+      const tbody = document.getElementById("order-list");
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>${o.id}</td>
+          <td>${users.find(u => u.id === o.customer_id)?.name || "Unknown"}</td>
+          <td>₱${o.total}</td>
+          <td>${o.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

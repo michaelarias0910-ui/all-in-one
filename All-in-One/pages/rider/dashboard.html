@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rider Dashboard</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-rider"></div>
+
+  <main class="main-content">
+    <h1>Welcome, Rider!</h1>
+
+    <div id="summary-cards" class="dashboard-cards"></div>
+
+    <div class="chart-container">
+      <h2>Deliveries This Month</h2>
+      <canvas id="deliveryChart"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/dashboard.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSummaryCards("rider");
+
+      renderChart("deliveryChart", "line", {
+        labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+        datasets: [{
+          label: "Deliveries",
+          data: [5, 8, 6, 10],
+          borderColor: "#ff9800",
+          backgroundColor: "rgba(255,152,0,0.2)",
+          fill: true
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

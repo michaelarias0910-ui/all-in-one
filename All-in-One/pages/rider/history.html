@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delivery History</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-rider"></div>
+
+  <main class="main-content">
+    <h1>Delivery History</h1>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Earnings</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="history-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const history = [
+        { id: 150, date: "2025-08-01", earnings: "₱150", status: "Delivered" },
+        { id: 151, date: "2025-08-02", earnings: "₱200", status: "Delivered" }
+      ];
+
+      const tbody = document.getElementById("history-list");
+      tbody.innerHTML = history.map(h => `
+        <tr>
+          <td>${h.id}</td>
+          <td>${h.date}</td>
+          <td>${h.earnings}</td>
+          <td>${h.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

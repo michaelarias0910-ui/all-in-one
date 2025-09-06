@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "owner_id": 3,
+    "name": "TechMart",
+    "category": "Electronics",
+    "status": "approved",
+    "created_at": "2025-02-12"
+  },
+  {
+    "id": 2,
+    "owner_id": 6,
+    "name": "FreshMart Grocery",
+    "category": "Supermarket",
+    "status": "pending",
+    "created_at": "2025-02-20"
+  }
+]

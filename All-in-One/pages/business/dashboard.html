@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Dashboard</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-business"></div>
+
+  <main class="main-content">
+    <h1>Business Dashboard</h1>
+
+    <div id="summary-cards" class="dashboard-cards"></div>
+
+    <div class="chart-container">
+      <h2>Monthly Sales</h2>
+      <canvas id="salesChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Top Products</h2>
+      <canvas id="productChart"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/dashboard.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSummaryCards("business");
+
+      renderChart("salesChart", "line", {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+        datasets: [{
+          label: "Sales (₱)",
+          data: [3000, 4500, 3800, 6000, 7200],
+          borderColor: "#4caf50",
+          backgroundColor: "rgba(76,175,80,0.2)",
+          fill: true
+        }]
+      });
+
+      renderChart("productChart", "bar", {
+        labels: ["Product A", "Product B", "Product C"],
+        datasets: [{
+          label: "Units Sold",
+          data: [120, 90, 45],
+          backgroundColor: ["#2196f3", "#ff9800", "#9c27b0"]
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

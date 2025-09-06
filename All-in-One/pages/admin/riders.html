@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Riders</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <main class="main-content">
+    <h1>Rider Management</h1>
+    <p>List of registered riders with approval status.</p>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="rider-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/user.json");
+      const users = await res.json();
+      const riders = users.filter(u => u.role === "rider");
+
+      const tbody = document.getElementById("rider-list");
+      tbody.innerHTML = riders.map(r => `
+        <tr>
+          <td>${r.id}</td>
+          <td>${r.name}</td>
+          <td>${r.email}</td>
+          <td>${r.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1001,
+    "customer_id": 2,
+    "business_id": 1,
+    "products": [
+      { "product_id": 1, "quantity": 1 },
+      { "product_id": 2, "quantity": 2 }
+    ],
+    "total": 799.97,
+    "payment_method": "PayPal",
+    "status": "completed",
+    "created_at": "2025-02-18"
+  },
+  {
+    "id": 1002,
+    "customer_id": 2,
+    "business_id": 2,
+    "products": [
+      { "product_id": 3, "quantity": 10 }
+    ],
+    "total": 29.90,
+    "payment_method": "GCash",
+    "status": "pending",
+    "created_at": "2025-02-20"
+  }
+]

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Wishlist</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-customer"></div>
+
+  <main class="main-content">
+    <h1>My Wishlist</h1>
+    <ul id="wishlist"></ul>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/product.json");
+      const products = await res.json();
+
+      const wishlistIds = [1, 3]; // Example wishlist
+      const list = document.getElementById("wishlist");
+
+      list.innerHTML = products
+        .filter(p => wishlistIds.includes(p.id))
+        .map(p => `<li>${p.name} - ₱${p.price}</li>`)
+        .join("");
+    });
+  </script>
+</body>
+</html>

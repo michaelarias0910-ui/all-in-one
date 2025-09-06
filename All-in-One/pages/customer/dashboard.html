@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Dashboard</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-customer"></div>
+
+  <main class="main-content">
+    <h1>Welcome, Customer!</h1>
+
+    <div id="summary-cards" class="dashboard-cards"></div>
+
+    <div class="chart-container">
+      <h2>Order Activity</h2>
+      <canvas id="orderActivityChart"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/dashboard.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSummaryCards("customer");
+
+      renderChart("orderActivityChart", "line", {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+        datasets: [{
+          label: "Orders",
+          data: [2, 5, 3, 7, 4],
+          borderColor: "#2196f3",
+          backgroundColor: "rgba(33,150,243,0.2)",
+          fill: true
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

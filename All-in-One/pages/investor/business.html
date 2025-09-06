@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Businesses</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-investor"></div>
+
+  <main class="main-content">
+    <h1>Available Businesses</h1>
+    <div id="business-list" class="business-grid"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/businesses.json");
+      const businesses = await res.json();
+
+      const container = document.getElementById("business-list");
+      container.innerHTML = businesses.map(b => `
+        <div class="card">
+          <h3>${b.name}</h3>
+          <p>${b.description}</p>
+          <p><strong>Category:</strong> ${b.category}</p>
+          <p><strong>Funding Needed:</strong> ₱${b.funding_needed}</p>
+          <button>Express Interest</button>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

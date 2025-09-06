@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "user_id": 2,
+    "business_id": 1,
+    "message": "Great products and fast delivery!",
+    "admin_response": "Thank you for your feedback!",
+    "created_at": "2025-02-19"
+  },
+  {
+    "id": 2,
+    "user_id": 2,
+    "business_id": 2,
+    "message": "The apples were fresh but delivery was delayed.",
+    "admin_response": "",
+    "created_at": "2025-02-20"
+  }
+]

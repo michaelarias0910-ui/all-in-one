@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Products</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-business"></div>
+
+  <main class="main-content">
+    <h1>Products</h1>
+    <button>Add Product</button>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="product-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/product.json");
+      const products = await res.json();
+
+      const tbody = document.getElementById("product-list");
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.name}</td>
+          <td>₱${p.price}</td>
+          <td>${p.stock}</td>
+          <td>${p.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

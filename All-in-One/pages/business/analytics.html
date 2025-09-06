@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Analytics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-business"></div>
+
+  <main class="main-content">
+    <h1>Business Analytics</h1>
+
+    <div class="chart-container">
+      <h2>Monthly Revenue</h2>
+      <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Customer Engagement</h2>
+      <canvas id="engagementChart"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderChart("revenueChart", "line", {
+        labels: ["Jan", "Feb", "Mar", "Apr"],
+        datasets: [{
+          label: "Revenue (₱)",
+          data: [5000, 8000, 7500, 10000],
+          borderColor: "#ff9800",
+          backgroundColor: "rgba(255,152,0,0.2)",
+          fill: true
+        }]
+      });
+
+      renderChart("engagementChart", "bar", {
+        labels: ["Visits", "Cart Adds", "Purchases"],
+        datasets: [{
+          label: "User Activity",
+          data: [1200, 800, 400],
+          backgroundColor: ["#2196f3", "#4caf50", "#9c27b0"]
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

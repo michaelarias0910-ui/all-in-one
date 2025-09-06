@@ -1,0 +1,49 @@
+/* ===============================
+   dashboard.css - Role Dashboards
+   =============================== */
+
+.main-content {
+  margin-left: 240px;
+  padding: 2rem;
+}
+
+/* Dashboard cards */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card h3 {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.card .value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ff3d00;
+}
+
+/* Chart Container */
+.chart-container {
+  margin-top: 2rem;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 400px !important;
+}

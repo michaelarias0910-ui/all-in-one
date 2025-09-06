@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "action": "Approved Business TechMart",
+    "timestamp": "2025-02-12 10:30:00"
+  },
+  {
+    "id": 2,
+    "user_id": 2,
+    "action": "Placed Order #1001",
+    "timestamp": "2025-02-18 14:20:00"
+  },
+  {
+    "id": 3,
+    "user_id": 4,
+    "action": "Rider Registered - Pending Approval",
+    "timestamp": "2025-02-15 09:00:00"
+  }
+]

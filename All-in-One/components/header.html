@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="logo">
+    <a href="../../index.html"><img src="../../images/logo.png" alt="Logo"></a>
+  </div>
+  <nav class="nav-links">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../pages/public/about.html">About</a></li>
+      <li><a href="../../pages/public/products.html">Shop</a></li>
+      <li><a href="../../pages/public/contact.html">Contact</a></li>
+      <li><a href="../../pages/public/cart.html">Cart</a></li>
+      <li id="nav-auth"></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Show Login/Register or Logout depending on auth state
+  const navAuth = document.getElementById("nav-auth");
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  if (loggedInUser) {
+    navAuth.innerHTML = `
+      <a href="#">${loggedInUser.name} (${loggedInUser.role})</a> |
+      <a href="#" onclick="logout()">Logout</a>
+    `;
+  } else {
+    navAuth.innerHTML = `
+      <a href="../../pages/auth/login.html">Login</a> |
+      <a href="../../pages/auth/register.html">Register</a>
+    `;
+  }
+</script>

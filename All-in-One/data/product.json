@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "business_id": 1,
+    "name": "Smartphone X",
+    "description": "High-performance smartphone with 128GB storage",
+    "price": 499.99,
+    "stock": 20,
+    "rating": 4.5,
+    "image": "../images/products/product1.jpg"
+  },
+  {
+    "id": 2,
+    "business_id": 1,
+    "name": "Wireless Headphones",
+    "description": "Noise-cancelling over-ear headphones",
+    "price": 149.99,
+    "stock": 35,
+    "rating": 4.2,
+    "image": "../images/products/product2.jpg"
+  },
+  {
+    "id": 3,
+    "business_id": 2,
+    "name": "Organic Apples",
+    "description": "Fresh red apples from local farms",
+    "price": 2.99,
+    "stock": 200,
+    "rating": 4.8,
+    "image": "../images/products/product3.jpg"
+  }
+]

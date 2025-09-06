@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Active Deliveries</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-rider"></div>
+
+  <main class="main-content">
+    <h1>Active Deliveries</h1>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Address</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="delivery-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const deliveries = [
+        { id: 201, customer: "John Doe", address: "Manila", status: "On the way" },
+        { id: 202, customer: "Jane Smith", address: "Quezon City", status: "Preparing" }
+      ];
+
+      const tbody = document.getElementById("delivery-list");
+      tbody.innerHTML = deliveries.map(d => `
+        <tr>
+          <td>${d.id}</td>
+          <td>${d.customer}</td>
+          <td>${d.address}</td>
+          <td>${d.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

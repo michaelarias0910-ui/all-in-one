@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Investor Dashboard</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar-investor"></div>
+
+  <main class="main-content">
+    <h1>Welcome, Investor!</h1>
+
+    <div id="summary-cards" class="dashboard-cards"></div>
+
+    <div class="chart-container">
+      <h2>Investment Performance</h2>
+      <canvas id="investmentChart"></canvas>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/dashboard.js"></script>
+  <script src="../../js/analytic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSummaryCards("investor");
+
+      renderChart("investmentChart", "bar", {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+        datasets: [{
+          label: "Investments (₱)",
+          data: [5000, 8000, 4000, 10000, 7000],
+          backgroundColor: "#4caf50"
+        }]
+      });
+    });
+  </script>
+</body>
+</html>

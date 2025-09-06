@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "role": "admin",
+    "name": "System Admin",
+    "email": "admin@allinone.com",
+    "password": "admin123", 
+    "status": "active",
+    "created_at": "2025-01-01"
+  },
+  {
+    "id": 2,
+    "role": "customer",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123",
+    "status": "active",
+    "created_at": "2025-02-10"
+  },
+  {
+    "id": 3,
+    "role": "business",
+    "name": "TechMart",
+    "email": "techmart@example.com",
+    "password": "biz123",
+    "status": "pending",
+    "created_at": "2025-02-12"
+  },
+  {
+    "id": 4,
+    "role": "rider",
+    "name": "Alex Rider",
+    "email": "alexrider@example.com",
+    "password": "rider123",
+    "status": "pending",
+    "created_at": "2025-02-15"
+  },
+  {
+    "id": 5,
+    "role": "investor",
+    "name": "Sarah Investor",
+    "email": "sarah@example.com",
+    "password": "investor123",
+    "status": "active",
+    "created_at": "2025-02-16"
+  }
+]

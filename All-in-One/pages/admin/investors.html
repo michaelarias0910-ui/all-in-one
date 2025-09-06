@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Investors</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <main class="main-content">
+    <h1>Investors</h1>
+    <p>List of all investors in the system.</p>
+    <table border="1" width="100%" cellpadding="10">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="investor-list"></tbody>
+    </table>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("../../data/user.json");
+      const users = await res.json();
+      const investors = users.filter(u => u.role === "investor");
+
+      const tbody = document.getElementById("investor-list");
+      tbody.innerHTML = investors.map(i => `
+        <tr>
+          <td>${i.id}</td>
+          <td>${i.name}</td>
+          <td>${i.email}</td>
+          <td>${i.status}</td>
+        </tr>
+      `).join("");
+    });
+  </script>
+</body>
+</html>
